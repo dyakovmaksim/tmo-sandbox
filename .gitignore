@@ -1,0 +1,16 @@
+node_modules/
+dist/
+output/
+coverage/
+.playwright-cli/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.vscode/
+.idea/

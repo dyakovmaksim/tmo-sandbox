@@ -1,0 +1,363 @@
+.network-shell .network-commandbar {
+  min-height: 48px;
+  gap: 6px;
+  padding: 6px 16px;
+}
+.network-shell .network-commandbar :is(.command-left, .command-right) {
+  width: auto;
+  gap: 4px;
+  overflow: visible;
+}
+.network-shell .network-commandbar button:not(.lab-menu button),
+.network-shell .canvas-head .icon-action,
+.network-shell .transport-button:not(#network-fast) {
+  background: transparent;
+  border-color: transparent;
+  font-weight: 500;
+}
+.network-shell .network-commandbar button:enabled:hover,
+.network-shell .canvas-head .icon-action:hover,
+.network-shell .transport-button:enabled:hover,
+.network-shell .menu-toggle:has(+ :popover-open) {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.network-shell .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.menu-toggle:after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.network-shell .lab-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  width: min(238px, calc(100vw - 20px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px #0003;
+  background: var(--surface);
+  color: var(--text);
+}
+.network-shell .lab-menu:popover-open {
+  display: grid;
+  gap: 2px;
+}
+.network-shell .lab-menu button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 38px;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font:
+    500 13px/1.35 Onest,
+    Arial,
+    sans-serif;
+}
+.network-shell .lab-menu button:hover {
+  background: var(--surface-hover);
+}
+#playback-panel {
+  padding: 12px;
+  gap: 10px;
+  width: min(280px, calc(100vw - 20px));
+}
+#playback-panel label {
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 0;
+  gap: 6px;
+}
+#playback-panel button {
+  background: var(--surface-hover);
+  justify-content: center;
+}
+#playback-panel :is(input, select) {
+  width: 53%;
+  font-size: 12px;
+}
+.network-shell .network-library > .library-section {
+  padding: 16px 16px 0;
+  margin: 0;
+}
+.net-preset-info[hidden] {
+  display: none;
+}
+.network-library .net-preset-info {
+  max-height: 100px;
+  overflow: auto;
+  line-height: 1.55;
+}
+.network-library .rail-heading {
+  border: 0;
+  padding: 20px 16px 8px;
+}
+.network-library .library-scroll {
+  padding: 0 10px 12px;
+}
+.network-library .node-library {
+  gap: 2px;
+}
+.network-shell .network-library .node-library .component-row .library-item {
+  border-color: transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 40px;
+  padding: 6px 7px;
+  gap: 10px;
+}
+.network-shell .network-library .node-library .component-row .library-item:hover,
+.network-shell .network-library .node-library .component-row .library-item:focus-visible {
+  background: var(--surface-hover);
+}
+.network-shell .component-row:hover .block-info-button {
+  color: var(--accent);
+}
+.network-shell .network-inspector .rail-heading p,
+.network-shell .property-description {
+  display: none;
+}
+.network-shell .property-section:has(.property-title) .rail-heading {
+  display: none;
+}
+.network-shell .property-title strong,
+.network-shell .rail-heading h2 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.network-shell .settings-grid {
+  padding-bottom: 12px;
+}
+.network-shell .extra-settings {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+.settings-section .extra-settings {
+  margin: 0 8px;
+}
+.settings-section .extra-settings .settings-grid {
+  padding: 0 0 16px;
+}
+.extra-settings summary,
+.property-advanced summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  padding-block: 12px;
+}
+.extra-settings summary:hover,
+.property-advanced summary:hover {
+  color: var(--text);
+}
+.extra-settings summary:focus-visible,
+.property-advanced summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.network-shell .property-advanced {
+  padding: 0;
+}
+.network-shell .empty-properties {
+  order: 2;
+}
+.network-shell .empty-properties .rail-heading {
+  display: none;
+}
+.network-shell .empty-properties .inspector-empty {
+  padding: 0 0 8px;
+  border: 0;
+  font-size: 13px;
+}
+.network-shell .inspector-scroll:has(.empty-properties) {
+  display: flex;
+  flex-direction: column;
+}
+.network-shell .inspector-scroll:has(.empty-properties) .settings-section {
+  border: none;
+  padding-left: 0;
+}
+.network-shell .network-runbar {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.network-shell .network-runbar .transport {
+  overflow: visible;
+}
+.network-shell .run-readout {
+  flex: 1 1 200px;
+  justify-content: flex-end;
+}
+.network-shell .network-runbar #network-status {
+  font-size: 12px;
+}
+.network-shell .network-runbar .transport-button,
+.network-shell .network-runbar .menu-toggle {
+  font-size: 12px;
+}
+.network-shell .network-runbar .menu-toggle {
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+}
+.network-shell .network-runbar .menu-toggle:hover {
+  background: var(--surface-hover);
+}
+.network-shell .network-commandbar .command-right .command-divider {
+  display: none;
+}
+@media (min-width: 1101px) {
+  .network-shell .network-workspace {
+    height: clamp(420px, 55vh, 720px);
+  }
+}
+@media (max-width: 900px) {
+  .network-shell .inspector-scroll:has(.empty-properties) {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .network-shell .run-readout {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 650px) {
+  .network-shell .network-commandbar {
+    padding: 4px 8px;
+  }
+  .network-shell .network-commandbar :is(.command-left, .command-right) {
+    gap: 2px;
+  }
+  .network-shell .network-commandbar .command-right {
+    margin: 0;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .network-shell .network-commandbar .command-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .network-shell .network-runbar .transport {
+    gap: 5px;
+  }
+  .network-shell .transport .transport-button {
+    padding-inline: 7px;
+  }
+  .network-shell .transport .speed-label {
+    font-size: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .network-shell .network-runbar .speed-label select {
+    width: 92px;
+  }
+  .network-shell .network-library .library-scroll {
+    max-height: 260px;
+  }
+  .network-shell .network-library .node-library .component-row .library-item {
+    font-size: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .network-shell .network-library .rail-heading {
+    padding-top: 12px;
+  }
+  .network-shell .network-library .node-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .network-shell .network-inspector .inspector-scroll:has(.empty-properties) {
+    display: flex;
+  }
+  .network-shell .lab-menu button {
+    min-height: 44px;
+  }
+  #playback-panel :is(input, select) {
+    font-size: 16px;
+  }
+  #playback-panel .net-breakpoint {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #playback-panel .net-breakpoint select {
+    width: 100%;
+  }
+}
+.network-runbar:not(.has-playback) #network-pause,
+.network-runbar:not(.has-playback):has(#network-run[aria-busy='false']) #network-stop {
+  display: none;
+}
+.network-library .rail-tip {
+  display: none;
+}
+.network-shell .lab-menu .icon-action svg {
+  display: none;
+}
+.network-shell .network-commandbar #network-validate {
+  border-color: transparent;
+}
+.network-shell .network-commandbar #network-validate:hover {
+  border-color: var(--line);
+}
+.network-shell .net-kpi[data-hint] {
+  cursor: help;
+}
+@media (max-width: 650px) {
+  .network-shell .network-runbar .transport {
+    justify-content: flex-start;
+  }
+  .network-shell .network-runbar .run-readout {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .network-shell .network-runbar .transport {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+  }
+  .network-shell .transport #network-fast {
+    grid-area: 1/2;
+  }
+  .network-shell .transport > div:has(#playback-toggle) {
+    grid-area: 1/3;
+    justify-self: end;
+  }
+  .network-shell .transport .speed-label {
+    font-size: 11px;
+    gap: 6px;
+    grid-column: span 2;
+    justify-content: flex-end;
+  }
+  .network-shell .transport .speed-label select {
+    width: 88px;
+  }
+  .network-shell .transport .run-button {
+    padding-inline: 10px;
+  }
+  .network-shell .transport #playback-toggle {
+    padding-inline: 6px;
+  }
+  .network-shell .transport #network-pause {
+    padding-inline: 4px;
+  }
+  .network-shell .has-playback .transport .speed-label {
+    grid-column: 1/-1;
+  }
+}

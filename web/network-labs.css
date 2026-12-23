@@ -1,0 +1,1217 @@
+/* Data panels complement the node editor; shared semantic colors come from network.css. */
+.net-tab-content {
+  min-width: 0;
+}
+.net-data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.net-kpi {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--inset, #14161b);
+  border: 1px solid var(--line, #343740);
+  min-width: 0;
+}
+.net-kpi small {
+  display: block;
+  color: var(--muted, #a4a7b0);
+  font-size: 11px;
+}
+.net-kpi strong {
+  display: block;
+  font-size: 23px;
+  line-height: 1.35;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.net-kpi em {
+  font-size: 10px;
+  font-style: normal;
+  color: var(--muted, #a4a7b0);
+}
+.net-table-wrap {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid var(--line, #343740);
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.net-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.net-table th,
+.net-table td {
+  text-align: left;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line, #343740);
+}
+.net-table th {
+  font-weight: 500;
+  color: var(--muted, #a4a7b0);
+  background: var(--surface, #181a1e);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.net-table tr:last-child td {
+  border-bottom: 0;
+}
+.net-table tbody tr:hover {
+  background: var(--surface-hover, #22252b);
+}
+.net-section-title {
+  font-size: 15px;
+  margin: 14px 0 8px;
+  font-weight: 550;
+}
+.net-muted {
+  color: var(--muted, #a4a7b0);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.net-note {
+  border: 1px solid var(--line, #343740);
+  background: var(--inset, #14161b);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.net-warning {
+  color: var(--warning, #ead19f);
+}
+.net-control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.net-control-grid label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted, #a4a7b0);
+}
+.net-control-grid input,
+.net-control-grid select,
+.net-control-grid textarea {
+  width: 100%;
+  min-height: 38px;
+  min-width: 0;
+  border: 1px solid var(--line, #343740);
+  border-radius: 11px;
+  background: var(--inset, #14161b);
+  color: var(--text, #f1f2f5);
+  font: inherit;
+  padding: 8px 10px;
+  outline: none;
+}
+.net-control-grid input:focus-visible,
+.net-control-grid select:focus-visible,
+.net-control-grid textarea:focus-visible {
+  outline: 2px solid var(--focus, #c7ccd8);
+  outline-offset: 2px;
+}
+.net-control-grid input[type='checkbox'] {
+  width: 17px;
+  min-height: 17px;
+  accent-color: var(--action, #e8e8ed);
+}
+.net-control-grid textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+.net-wide {
+  grid-column: 1/-1;
+}
+.net-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 38px;
+  background: var(--action, #e8e8ed);
+  color: var(--action-text, #18191d);
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font: 500 12px inherit;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.net-action:active {
+  transform: scale(0.97);
+}
+.net-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.net-action.secondary {
+  background: var(--inset, #14161b);
+  color: var(--text, #f1f2f5);
+  border-color: var(--line, #343740);
+}
+.net-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.net-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.net-chart-box {
+  border: 1px solid var(--line, #343740);
+  border-radius: 14px;
+  background: var(--inset, #14161b);
+  padding: 12px;
+  min-width: 0;
+  position: relative;
+}
+.net-chart-box h3 {
+  font-size: 12px;
+  margin: 0 0 8px;
+  color: var(--text, #f1f2f5);
+}
+.net-chart-box canvas {
+  display: block;
+  width: 100%;
+  height: 185px;
+  touch-action: pan-y;
+}
+.net-chart-info {
+  height: 20px;
+  color: var(--muted, #a4a7b0);
+  font: 11px/20px var(--font, Onest, sans-serif);
+}
+.net-progress {
+  height: 4px;
+  background: var(--line, #343740);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.net-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent, #a9bddb);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.net-tag {
+  font-size: 11px;
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #343740);
+  color: var(--muted, #a4a7b0);
+}
+.net-preset-info {
+  padding: 8px 0;
+  color: var(--muted, #a4a7b0);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.net-preset-info strong {
+  color: var(--text, #f1f2f5);
+}
+.net-result-enter {
+  animation: net-result-in 230ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes net-result-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.net-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a898ed;
+  box-shadow: 0 0 0 3px #a898ed22;
+}
+.net-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface, #181a1e);
+  color: var(--text, #f1f2f5);
+  border: 1px solid var(--line, #343740);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 11px;
+  z-index: 5;
+  white-space: nowrap;
+}
+.net-heat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 7px;
+}
+.net-heat div {
+  padding: 10px;
+  border: 1px solid var(--line, #343740);
+  border-radius: 10px;
+  font-size: 12px;
+}
+.net-heat small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted, #a4a7b0);
+}
+@media (max-width: 600px) {
+  .net-chart-grid {
+    grid-template-columns: 1fr;
+  }
+  .net-kpi strong {
+    font-size: 20px;
+  }
+  .net-control-grid input,
+  .net-control-grid select,
+  .net-control-grid textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .net-result-enter {
+    animation: none;
+  }
+  .net-action,
+  .net-progress i {
+    transition: none;
+  }
+}
+.net-breakpoint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.net-breakpoint select,
+#network-preset-select {
+  font: inherit;
+  min-height: 36px;
+  padding: 7px 10px;
+  background: var(--inset);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+#network-preset-select {
+  width: 100%;
+}
+.event-active {
+  background: color-mix(in srgb, #a898ed 22%, transparent) !important;
+}
+.net-action:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.net-control-grid select option {
+  background: var(--surface);
+  color: var(--text);
+}
+@supports (appearance: base-select) {
+  .net-control-grid select,
+  .net-control-grid select::picker(select),
+  #network-preset-select,
+  #network-preset-select::picker(select),
+  .net-breakpoint select,
+  .net-breakpoint select::picker(select) {
+    appearance: base-select;
+  }
+  .net-control-grid select::picker(select),
+  #network-preset-select::picker(select),
+  .net-breakpoint select::picker(select) {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 5px;
+    max-height: 300px;
+    overflow: auto;
+    box-shadow: 0 12px 30px #0003;
+  }
+  .net-control-grid select option,
+  #network-preset-select option,
+  .net-breakpoint select option {
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .net-control-grid select option:checked,
+  #network-preset-select option:checked,
+  .net-breakpoint select option:checked {
+    background: var(--surface-hover);
+    font-weight: 550;
+  }
+  .net-control-grid select option:hover,
+  #network-preset-select option:hover,
+  .net-breakpoint select option:hover {
+    background: var(--surface-hover);
+  }
+}
+/* Desktop grid children must shrink within the workspace, never cover transport/results. */
+@media (min-width: 1101px) {
+  .network-workspace {
+    height: clamp(440px, 56vh, 660px);
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .network-workspace > * {
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+  }
+  .network-library .library-scroll,
+  .network-inspector .inspector-scroll {
+    min-height: 0;
+    overflow: auto;
+  }
+  .network-workspace .graph-editor {
+    min-height: 0;
+  }
+  .network-runbar,
+  .network-results {
+    position: relative;
+    z-index: 2;
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .network-workspace > * {
+    min-height: 0;
+  }
+  .graph-editor {
+    max-height: 100%;
+  }
+}
+.network-library .node-library {
+  grid-template-columns: 1fr;
+}
+.network-library .node-library button {
+  min-height: 38px;
+  justify-content: flex-start;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.network-runbar .transport {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.net-breakpoint {
+  max-width: 100%;
+}
+.network-preset-info {
+  color: var(--muted);
+}
+#network-metrics {
+  display: block !important;
+}
+.net-kpi {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--surface) 70%, var(--inset)),
+    var(--inset)
+  );
+  border: 1px solid var(--line);
+}
+.net-kpi small {
+  min-height: 2.3em;
+}
+.net-kpi strong {
+  font-size: 26px;
+}
+.net-data-grid {
+  grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+}
+.net-kpi strong {
+  letter-spacing: -0.035em;
+}
+.net-help {
+  width: min(650px, calc(100% - 24px));
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 30px 90px #0006;
+  font:
+    400 14px/1.6 Onest,
+    Arial,
+    sans-serif;
+}
+.net-help::backdrop {
+  background: #10111380;
+  backdrop-filter: blur(5px);
+}
+.net-help h2 {
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+.net-help h3 {
+  font-size: 15px;
+  margin: 18px 0 5px;
+}
+.net-help p {
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.net-help .net-action {
+  margin-top: 15px;
+}
+.net-transport-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.net-transport-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #a898ed;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 140ms linear;
+}
+.network-workspace .network-library,
+.network-workspace .network-inspector {
+  position: relative;
+}
+.net-resize {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 20;
+  cursor: col-resize;
+  touch-action: none;
+  outline-offset: -2px;
+}
+.net-library {
+  right: 0;
+}
+.net-inspector {
+  left: 0;
+}
+.net-resize:hover,
+.net-resize:focus-visible {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.net-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+.results-tabs.selection-track {
+  --selection-fill: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.results-tabs.selection-track > .selection-indicator {
+  border-radius: 9px;
+}
+.results-tabs.selection-track [aria-selected='true'] {
+  background: transparent;
+}
+.network-topbar,
+.network-commandbar,
+.network-runbar {
+  backdrop-filter: none;
+}
+.network-topbar {
+  border-bottom-color: color-mix(in srgb, var(--line) 80%, var(--accent));
+}
+.network-workspace .graph-node {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 94%, #a898ed), var(--surface));
+  box-shadow:
+    0 5px 18px #0002,
+    inset 0 1px 0 #ffffff0a;
+  border-radius: 17px;
+}
+.graph-node[data-type='source'] .library-icon {
+  color: #91c9ea;
+  background: #83b5e51c;
+}
+.graph-node[data-type='queue'] .library-icon {
+  color: #e9b77e;
+  background: #e7b46c20;
+}
+.graph-node[data-type='server'] .library-icon,
+.graph-node[data-type='pool'] .library-icon {
+  color: #c6b8ff;
+  background: #a898ed25;
+}
+.graph-node[data-type='sink'] .library-icon {
+  color: #9bdab3;
+  background: #b1d9ba20;
+}
+.graph-node[data-type='router'] .library-icon,
+.graph-node[data-type='fork'] .library-icon,
+.graph-node[data-type='join'] .library-icon {
+  color: #e6a0bd;
+  background: #e6a0bd20;
+}
+:root[data-theme='light'] .graph-node[data-type] .library-icon {
+  color: var(--text);
+}
+.graph-node.running,
+.graph-node.selected {
+  border-color: var(--accent);
+  box-shadow:
+    0 5px 20px #0002,
+    inset 0 0 20px #a898ed11;
+}
+.network-shell button {
+  transition:
+    transform 130ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.network-shell button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.network-shell button:focus-visible {
+  outline-offset: 3px;
+}
+.network-shell .selection-track button:active {
+  transform: none;
+}
+.network-shell .graph-node .graph-node-title {
+  font-size: 13px;
+}
+.network-shell .graph-node .graph-node-type {
+  font-size: 11px;
+}
+.network-shell .node-library button,
+.network-mainnav a,
+.command-left button,
+.command-right button {
+  font-size: 12px;
+}
+.network-shell .net-kpi {
+  min-height: 100px;
+}
+@media (min-width: 1101px) {
+  .network-workspace {
+    grid-template-columns: var(--net-library-width, 244px) minmax(0, 1fr) var(
+        --net-inspector-width,
+        302px
+      );
+  }
+  .net-resize {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .net-data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .net-kpi strong {
+    font-size: 20px;
+  }
+  .network-shell .net-kpi {
+    min-height: 88px;
+  }
+  .network-library .node-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-shell button,
+  .net-transport-progress i {
+    transition: none !important;
+  }
+  .network-shell button:active:not(:disabled) {
+    transform: none;
+  }
+}
+@media (max-width: 1120px) {
+  .network-commandbar {
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .command-left,
+  .command-right {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+    justify-content: flex-start;
+  }
+  .network-commandbar .command-right {
+    margin-left: 0;
+  }
+  .results-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .result-export {
+    margin-left: 0;
+    flex: none;
+  }
+  .network-shell {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+@supports (appearance: base-select) {
+  .network-shell .field select {
+    background-image: none;
+    padding-right: 11px;
+  }
+}
+.network-shell .net-data-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .network-shell .net-data-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .network-shell .net-data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.network-shell .run-button[aria-busy='true'] svg {
+  animation: net-spin 0.8s linear infinite;
+  opacity: 0.7;
+}
+@keyframes net-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.network-shell .graph-node.running .node-stats {
+  color: var(--accent);
+  font-weight: 550;
+}
+.network-shell .graph-node.running {
+  background: color-mix(in srgb, var(--surface) 89%, #a898ed);
+}
+.network-shell .graph-packet {
+  filter: drop-shadow(0 0 4px #a898ed);
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-shell .run-button[aria-busy='true'] svg {
+    animation: none;
+  }
+}
+/* Connection gesture: fixed screen-space hit area and explicit source/target feedback. */
+#graph-preview-edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  marker-end: url(#edge-arrow);
+}
+#graph-preview-edge[hidden] {
+  display: none !important;
+}
+.graph-node .node-port {
+  top: 39px;
+  z-index: 6;
+}
+.graph-node .node-port::before {
+  content: '';
+  position: absolute;
+  width: var(--port-hit, 32px);
+  height: var(--port-hit, 32px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
+  cursor: crosshair;
+}
+.graph-viewport.is-connecting,
+.graph-viewport.is-connecting .graph-node {
+  cursor: crosshair;
+}
+.graph-node.connection-origin {
+  border-color: #a898ed !important;
+  box-shadow: 0 0 0 2px #a898ed40;
+}
+.graph-node.connection-origin .node-port.out {
+  background: #a898ed;
+  border-color: #a898ed;
+}
+.graph-node.connection-eligible .node-port.in {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 65%, var(--accent));
+}
+.graph-node.connection-target {
+  border-color: #83b5e5 !important;
+  box-shadow: 0 0 0 2px #83b5e555;
+}
+.graph-node.connection-target .node-port.in {
+  background: #83b5e5;
+  border-color: #83b5e5;
+}
+.connect-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.connect-action svg {
+  width: 16px;
+  height: 16px;
+}
+.connect-action[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 75%, var(--accent));
+}
+.canvas-footer #network-hint {
+  min-width: 0;
+  line-height: 1.35;
+}
+@media (max-width: 500px) {
+  .canvas-head {
+    height: auto;
+    min-height: 48px;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 7px 10px;
+  }
+  .canvas-head > div:first-child {
+    gap: 7px;
+  }
+  .canvas-view-actions {
+    margin-left: auto;
+  }
+  .connect-action {
+    font-size: 11px;
+    padding: 6px 7px;
+  }
+  .connect-action svg {
+    display: none;
+  }
+  .canvas-footer #network-hint {
+    font-size: 10px;
+  }
+}
+
+/* The transparent node layer must not intercept clicks on the SVG links underneath. */
+.graph-nodes {
+  pointer-events: none;
+}
+.graph-nodes .graph-node {
+  pointer-events: auto;
+}
+.graph-edge-hit {
+  stroke-width: 22px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  touch-action: none;
+}
+.graph-edge:has(+ .graph-edge-hit:hover),
+.graph-edge:has(+ .graph-edge-hit:focus-visible) {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.graph-edge-hit:focus-visible {
+  outline: none;
+}
+.graph-edge.selected {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+}
+.node-connections {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.node-connections > strong {
+  font-size: 12px;
+  font-weight: 550;
+}
+.node-connections .node-connection {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.split-pool {
+  width: 100%;
+  min-height: 38px;
+  white-space: normal;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 85%, var(--accent));
+  text-align: center;
+}
+.split-pool:disabled {
+  border-color: var(--line);
+  opacity: 0.5;
+}
+.channel-single-note {
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 10px 11px;
+  min-height: 0;
+}
+.graph-node .node-port.multi::before {
+  height: var(--slot-height);
+  width: min(27px, var(--port-hit));
+  border-radius: 5px;
+}
+.graph-node .node-port.linked {
+  background: var(--ice);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.graph-node .node-port.multi {
+  width: 12px;
+  height: 12px;
+}
+.port-tag {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font:
+    550 10px/1 Onest,
+    Arial,
+    sans-serif;
+  pointer-events: none;
+  color: var(--muted);
+}
+.out .port-tag {
+  right: 15px;
+}
+.in .port-tag {
+  left: 15px;
+}
+.graph-node.has-many-in .graph-node-header {
+  padding-left: 24px;
+}
+.graph-node.has-many-out .graph-node-header,
+.graph-node.has-many-out .graph-node-type {
+  padding-right: 23px;
+}
+.graph-node[data-type='feedback'] .graph-node-header {
+  padding-right: 53px;
+  gap: 4px;
+  padding-left: 9px;
+}
+.graph-node[data-type='feedback'] .graph-node-type {
+  padding-left: 16px;
+  padding-right: 52px;
+}
+.graph-node[data-type='feedback'] .port-tag {
+  color: var(--text);
+  font-size: 10px;
+}
+.graph-node .node-port:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+#network-validate {
+  color: var(--text);
+  border-color: var(--ice);
+}
+.block-guide-section {
+  margin-bottom: 14px;
+}
+.network-commandbar,
+.network-commandbar .command-left,
+.network-commandbar .command-right {
+  flex-wrap: wrap;
+}
+.network-commandbar .command-left {
+  overflow: visible;
+}
+.network-commandbar .command-right {
+  margin-left: auto;
+}
+.network-inspector input:invalid {
+  border-color: var(--danger, #b54349);
+}
+@media (min-width: 1121px) and (max-width: 1600px) {
+  .network-commandbar {
+    padding: 7px 12px;
+    gap: 8px;
+  }
+  .network-commandbar .subtle-button {
+    padding-inline: 9px;
+  }
+  .network-commandbar .command-left,
+  .network-commandbar .command-right {
+    gap: 5px;
+  }
+  .network-commandbar .save-indicator {
+    display: none;
+  }
+}
+
+.notation-guide {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding: 10px 0;
+}
+.notation-guide summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 550;
+}
+.notation-guide p {
+  max-width: 85ch;
+  margin: 9px 0 0;
+}
+.notation-guide p strong {
+  color: var(--text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.metric-symbol {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text);
+}
+.metric-symbol sub {
+  font-size: 0.82em;
+  line-height: 0;
+  vertical-align: -0.22em;
+}
+
+/* Common sizing for the inspector, transport and experiment controls. */
+.network-shell :is(.field, .property-form, .net-control-grid label) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.network-shell .settings-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  align-items: end;
+}
+.network-shell .net-control-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.network-shell .run-readout {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.network-shell .speed-label {
+  flex: none;
+}
+.network-shell .speed-label select {
+  width: 7em;
+  min-width: 84px;
+  font-variant-numeric: tabular-nums;
+}
+.network-shell .net-breakpoint select {
+  width: 13em;
+}
+.network-shell select,
+#network-preset-select {
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.network-shell select:hover:enabled,
+#network-preset-select:hover:enabled {
+  border-color: var(--muted);
+}
+.network-shell select:focus-visible,
+#network-preset-select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.network-shell select:disabled {
+  cursor: not-allowed;
+}
+.network-shell select option {
+  background: var(--surface);
+  color: var(--text);
+}
+@supports (appearance: base-select) {
+  .network-shell select,
+  #network-preset-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .network-shell :is(.field, .net-control-grid) select,
+  #network-preset-select {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    height: auto;
+    min-height: 39px;
+    padding-block: 8px;
+  }
+  .network-shell .network-inspector .field select {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .network-shell .field select::picker(select),
+  .network-shell .net-control-grid select::picker(select) {
+    min-width: min(max(anchor-size(width), 240px), calc(100vw - 24px));
+  }
+  .network-shell select::picker-icon {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin: -3px 2px 0 auto;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .network-shell select:open::picker-icon {
+    transform: rotate(225deg);
+    margin-top: 3px;
+  }
+  .network-shell select::picker(select),
+  #network-preset-select::picker(select) {
+    min-width: min(max(anchor-size(width), 112px), calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: min(300px, 45dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin-block: 4px;
+    font:
+      400 13px/1.35 Onest,
+      Arial,
+      sans-serif;
+    text-align: left;
+  }
+  .network-shell select option,
+  #network-preset-select option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    min-height: 36px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .network-shell select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--accent);
+    flex: none;
+  }
+  .network-shell select option:is(:hover, :checked, :focus-visible),
+  #network-preset-select option:focus-visible {
+    background: var(--surface-hover);
+  }
+  .network-shell select option:focus-visible,
+  #network-preset-select option:focus-visible {
+    outline: 1px solid var(--focus);
+    outline-offset: -1px;
+  }
+  @media (max-width: 650px) {
+    .network-shell select::picker(select),
+    #network-preset-select::picker(select) {
+      font-size: 16px;
+    }
+    .network-shell select option,
+    #network-preset-select option {
+      min-height: 44px;
+    }
+  }
+}
+
+/* Wide results tables scroll inside their section, including after a resize. */
+.network-shell .stat-details {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr));
+}
+.stat-details > div {
+  min-width: 0;
+}
+.stat-details > div:has(.net-section-title) > h3 {
+  display: none;
+}
+.precision-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.network-shell .precision-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  flex-direction: row;
+}
+.network-shell .precision-field select {
+  width: 120px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--inset);
+  color: var(--text);
+  font:
+    500 13px Onest,
+    Arial,
+    sans-serif;
+}
+.network-shell .net-kpi strong {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .network-shell .precision-field select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+@supports (width: 1cqi) {
+  .network-shell .net-kpi {
+    container-type: inline-size;
+  }
+  .network-shell .net-kpi strong.long-value {
+    font-size: clamp(12px, 12.5cqi, 24px);
+  }
+}
+@media (max-width: 365px) {
+  .net-data-grid:has(.long-value) {
+    grid-template-columns: 1fr;
+  }
+}

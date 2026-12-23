@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101113" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>ТМО · Моделирование систем массового обслуживания</title>
+    <meta
+      name="description"
+      content="Песочница для исследования систем массового обслуживания: конструктор, моделирование, графики и формулы."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/selection-track.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./hints.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">К рабочей области</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="ТМО — на главную">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>ТМО</strong><small>песочница</small></span>
+        </a>
+        <nav class="primary-nav" aria-label="Разделы">
+          <a class="nav-link" href="./network.html">Конструктор сети</a
+          ><button type="button" class="nav-link is-active" data-view="workspace" aria-current="page">
+            Песочница
+          </button>
+          <button type="button" class="nav-link" data-view="compare">Сравнение</button>
+          <button type="button" class="nav-link" data-view="optimization">Оптимизация</button>
+          <button type="button" class="nav-link" data-view="course">Справочник</button>
+        </nav>
+        <div class="top-actions">
+          <span class="privacy-note" title="Моделирование выполняется в вашем браузере"
+            >Расчёт в браузере</span
+          >
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            aria-label="Переключить тему"
+            title="Переключить тему"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.2 15.5A8.8 8.8 0 0 1 8.5 3.8 8.8 8.8 0 1 0 20.2 15.5Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="workspace">
+        <section class="view-panel" data-panel="workspace" aria-labelledby="workspace-title">
+          <div class="page-heading">
+            <div>
+              <h1 id="workspace-title">Исследуйте очередь</h1>
+              <p>Выберите модель, измените параметры и запустите эксперимент.</p>
+            </div>
+          </div>
+          <div class="workspace-grid">
+            <aside class="builder surface" aria-labelledby="builder-title">
+              <div class="surface-head">
+                <div><h2 id="builder-title">Параметры модели</h2></div>
+                <button
+                  type="button"
+                  class="text-action"
+                  id="reset-btn"
+                  data-hint="Вернуть исходные параметры модели"
+                >
+                  Сбросить
+                </button>
+              </div>
+              <div class="builder-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  id="run-btn"
+                  data-hint="Рассчитать эксперимент с текущими параметрами"
+                >
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="m6 3.3 10.1 6.1a.7.7 0 0 1 0 1.2L6 16.7a.7.7 0 0 1-1-.6V3.9a.7.7 0 0 1 1-.6Z"
+                    /></svg
+                  >Запустить эксперимент</button
+                ><button
+                  type="button"
+                  class="btn btn-subtle"
+                  id="save-scenario"
+                  data-hint="Сохранить результаты текущего расчёта для сравнения"
+                >
+                  Сохранить для сравнения
+                </button>
+              </div>
+              <div class="builder-scroll">
+                <div class="control-group">
+                  <h3>Готовые модели</h3>
+                  <div
+                    class="preset-list"
+                    id="preset-list"
+                    role="group"
+                    aria-label="Готовые модели"
+                  ></div>
+                  <button
+                    type="button"
+                    class="preset-more"
+                    id="preset-more"
+                    aria-expanded="false"
+                    data-hint="Показать остальные готовые модели"
+                  >
+                    Все модели · 14
+                  </button>
+                </div>
+                <form id="model-form" novalidate>
+                  <fieldset class="field-group">
+                    <legend>Основные параметры</legend>
+                    <label class="field rate-unit"
+                      ><span>Единицы интенсивностей</span
+                      ><span class="select-wrap"
+                        ><select id="rate-unit">
+                          <option value="1">За час</option>
+                          <option value="60">За минуту</option>
+                        </select></span
+                      ></label
+                    >
+                    <div class="field-grid">
+                      <label class="field"
+                        ><span>Интенсивность заявок <em>λ</em></span
+                        ><span class="input-with-unit"
+                          ><input
+                            name="arrivalRate"
+                            type="number"
+                            min="0.0001"
+                            step="any"
+                            value="2"
+                            inputmode="decimal"
+                            required
+                            aria-describedby="arrival-help"
+                          /><small>заявок/ч</small></span
+                        ><small id="arrival-help">Среднее число поступлений за час</small></label
+                      >
+                      <label class="field"
+                        ><span>Интенсивность обслуживания <em>μ</em></span
+                        ><span class="input-with-unit"
+                          ><input
+                            name="serviceRate"
+                            type="number"
+                            min="0.0001"
+                            step="any"
+                            value="3"
+                            inputmode="decimal"
+                            required
+                            aria-describedby="service-help"
+                          /><small>1/ч</small></span
+                        ><small id="service-help">Скорость одного обслуживающего канала</small></label
+                      >
+                      <label class="field"
+                        ><span>Число каналов <em>n</em></span
+                        ><input
+                          name="servers"
+                          type="number"
+                          min="1"
+                          max="100"
+                          step="1"
+                          value="1"
+                          inputmode="numeric"
+                          required
+                      /></label>
+                      <label class="field"
+                        ><span>Мест в очереди <em>m</em></span
+                        ><input
+                          name="queueCapacity"
+                          type="number"
+                          min="0"
+                          max="50000"
+                          step="1"
+                          value="1000"
+                          inputmode="numeric"
+                          aria-describedby="capacity-help"
+                        /><small id="capacity-help">Отключите безлимитную очередь</small></label
+                      >
+                    </div>
+                    <label class="check-line"
+                      ><input id="infinite-queue" type="checkbox" checked /><span
+                        >Неограниченная очередь</span
+                      ></label
+                    >
+                  </fieldset>
+                  <details id="model-extra-settings" class="model-extra-settings">
+                    <summary
+                      data-hint="Показать распределения, изменение интенсивности по времени и параметры эксперимента"
+                    >
+                      Дополнительные настройки <span>Распределения, расписание и время</span>
+                    </summary>
+                    <div class="model-extra-content">
+                      <fieldset class="field-group rate-schedule-group">
+                        <legend>Интенсивности во времени</legend>
+                        <details id="rate-schedule-settings" class="rate-schedule-settings">
+                          <summary
+                            data-hint="Задать изменение частоты заявок или обслуживания по времени"
+                          >
+                            <span>Расписание λ(t) и μ(t)</span
+                            ><span id="rate-schedule-count" class="rate-count" aria-live="polite"
+                              >Постоянные</span
+                            >
+                          </summary>
+                          <p class="field-note">
+                            Задайте интервалы <strong>[от, до)</strong> в модельных часах, по порядку,
+                            без пересечения. Вне них действует базовая интенсивность выше. Ноль означает
+                            паузу потока или обслуживания.
+                          </p>
+                          <div class="rate-editor" data-rate-kind="arrival">
+                            <div class="rate-editor-head">
+                              <strong>Поступления · λ(t)</strong><small>заявок/ч</small>
+                            </div>
+                            <div id="arrival-schedule" class="rate-list"></div>
+                            <button
+                              type="button"
+                              class="rate-add"
+                              data-add-rate="arrival"
+                              data-hint="Добавить интервал с другой частотой поступлений"
+                            >
+                              + Добавить интервал λ
+                            </button>
+                          </div>
+                          <div class="rate-editor" data-rate-kind="service">
+                            <div class="rate-editor-head">
+                              <strong>Обслуживание · μ(t)</strong><small>1/ч на канал</small>
+                            </div>
+                            <div id="service-schedule" class="rate-list"></div>
+                            <button
+                              type="button"
+                              class="rate-add"
+                              data-add-rate="service"
+                              data-hint="Добавить интервал с другой скоростью обслуживания"
+                            >
+                              + Добавить интервал μ
+                            </button>
+                          </div>
+                          <p id="rate-schedule-error" class="form-error" role="alert" hidden></p>
+                          <p class="field-note">
+                            При изменении μ уже начатая услуга продолжается с новой скоростью. Переменные
+                            интенсивности рассчитываются имитацией.
+                          </p>
+                        </details>
+                      </fieldset>
+                      <fieldset class="field-group">
+                        <legend>Распределения и порядок</legend>
+                        <div class="field-grid">
+                          <label class="field field-wide"
+                            ><span>Поступления</span
+                            ><span class="select-wrap"
+                              ><select name="arrivalDistribution">
+                                <option value="exponential">Экспоненциальное (M)</option>
+                                <option value="deterministic">Постоянный интервал (D)</option>
+                                <option value="erlang">Эрланга (Eₖ)</option>
+                                <option value="uniform">Равномерное (U)</option>
+                                <option value="hyperexponential">Гиперэкспоненциальное (H₂)</option>
+                              </select></span
+                            ></label
+                          >
+                          <label class="field field-wide" id="arrival-erlang-field" hidden
+                            ><span>Форма Эрланга поступлений <em>k</em></span
+                            ><input
+                              name="arrivalErlangK"
+                              type="number"
+                              min="1"
+                              max="30"
+                              step="1"
+                              value="2"
+                              inputmode="numeric"
+                              required
+                              disabled
+                              aria-describedby="arrival-erlang-help"
+                            /><small id="arrival-erlang-help"
+                              >Число фаз межприходного интервала; при k = 1 — экспоненциальный
+                              закон.</small
+                            ></label
+                          >
+                          <label class="field field-wide"
+                            ><span>Обслуживание</span
+                            ><span class="select-wrap"
+                              ><select name="serviceDistribution">
+                                <option value="exponential">Экспоненциальное (M)</option>
+                                <option value="deterministic">Постоянное время (D)</option>
+                                <option value="erlang">Эрланга (Eₖ)</option>
+                                <option value="uniform">Равномерное (U)</option>
+                                <option value="hyperexponential">Гиперэкспоненциальное (H₂)</option>
+                              </select></span
+                            ></label
+                          >
+                          <label class="field field-wide" id="service-erlang-field" hidden
+                            ><span>Форма Эрланга обслуживания <em>k</em></span
+                            ><input
+                              name="serviceErlangK"
+                              type="number"
+                              min="1"
+                              max="30"
+                              step="1"
+                              value="2"
+                              inputmode="numeric"
+                              required
+                              disabled
+                              aria-describedby="service-erlang-help"
+                            /><small id="service-erlang-help"
+                              >Число фаз времени обслуживания; среднее время не меняется.</small
+                            ></label
+                          >
+                          <label class="field field-wide"
+                            ><span>Дисциплина обслуживания</span
+                            ><span class="select-wrap"
+                              ><select name="discipline">
+                                <option value="fifo">FIFO · первым пришёл</option>
+                                <option value="lifo">LIFO · последним пришёл</option>
+                                <option value="priority">Приоритетная очередь</option>
+                              </select></span
+                            ></label
+                          >
+
+                          <label class="field field-wide" id="priority-share-field" hidden
+                            ><span>Доля приоритетных заявок p₁</span
+                            ><input
+                              name="priorityShare"
+                              type="number"
+                              min="0"
+                              max="1"
+                              step="any"
+                              value="0.25"
+                              inputmode="decimal"
+                              required
+                              disabled
+                              aria-describedby="priority-share-help"
+                            /><small id="priority-share-help"
+                              >Доля заявок с повышенным приоритетом, от 0 до 1.</small
+                            ></label
+                          >
+                        </div>
+                        <p class="field-note">
+                          Равномерное распределение: ±50% от среднего. Гиперэкспоненциальное: две
+                          равновероятные фазы.
+                        </p>
+                      </fieldset>
+                      <details class="advanced">
+                        <summary
+                          data-hint="Настроить источник, уход заявок, отказы и кооперацию каналов"
+                        >
+                          Дополнительные условия <span>Экзотические модели</span>
+                        </summary>
+                        <div class="field-grid advanced-grid">
+                          <label class="field"
+                            ><span>Число источников <em>N</em></span
+                            ><input
+                              name="population"
+                              max="50000"
+                              type="number"
+                              min="0"
+                              step="1"
+                              value="0"
+                              inputmode="numeric"
+                            /><small>0 — неограниченный источник</small></label
+                          >
+                          <label class="field"
+                            ><span>Уход θ, 1/ч</span
+                            ><input
+                              name="patienceRate"
+                              type="number"
+                              min="0"
+                              step="any"
+                              value="0"
+                              inputmode="decimal"
+                            /><small>0 — клиенты не уходят из очереди</small></label
+                          >
+                          <label class="field"
+                            ><span>Поломки α, 1/ч</span
+                            ><input
+                              name="breakdownRate"
+                              type="number"
+                              min="0"
+                              step="any"
+                              value="0"
+                              inputmode="decimal"
+                            /><small>0 — каналы без отказов</small></label
+                          >
+                          <label class="field"
+                            ><span>Ремонт β, 1/ч</span
+                            ><input
+                              name="repairRate"
+                              type="number"
+                              min="0"
+                              step="any"
+                              value="1"
+                              inputmode="decimal"
+                          /></label>
+                          <label class="field"
+                            ><span>Лимит услуги T, ч</span
+                            ><input
+                              name="serviceTimeout"
+                              type="number"
+                              min="0"
+                              step="any"
+                              value="0"
+                              inputmode="decimal"
+                            /><span class="select-wrap"
+                              ><select id="limit-unit" aria-label="Единица лимита обслуживания">
+                                <option value="1">Часы</option>
+                                <option value="60">Минуты</option>
+                              </select></span
+                            ><small>0 — без ограничения</small></label
+                          >
+                          <label class="field"
+                            ><span>Вероятность ошибки обслуживания p</span
+                            ><input
+                              name="errorProbability"
+                              type="number"
+                              min="0"
+                              max="0.999"
+                              step="any"
+                              value="0"
+                              inputmode="decimal"
+                          /></label>
+                          <label class="field"
+                            ><span>Кооперация каналов</span
+                            ><span class="select-wrap"
+                              ><select name="cooperation">
+                                <option value="standard">Независимые каналы</option>
+                                <option value="full">Совместное обслуживание</option>
+                              </select></span
+                            ></label
+                          >
+                        </div>
+                      </details>
+                      <fieldset class="field-group simulation-fields">
+                        <legend>Эксперимент</legend>
+                        <div class="field-grid">
+                          <label class="field"
+                            ><span>Время наблюдения Tнабл, ч</span
+                            ><input
+                              name="duration"
+                              type="number"
+                              min="1"
+                              max="1000000"
+                              step="1"
+                              value="10000"
+                              inputmode="numeric"
+                              required /></label
+                          ><label class="field"
+                            ><span>Зерно генератора</span
+                            ><input
+                              name="seed"
+                              type="number"
+                              min="1"
+                              max="2147483647"
+                              step="1"
+                              value="42"
+                              inputmode="numeric"
+                              required
+                          /></label>
+                        </div>
+                      </fieldset>
+                    </div>
+                  </details>
+                  <p class="form-error" id="form-error" role="alert" hidden></p>
+                </form>
+              </div>
+            </aside>
+
+            <div class="analysis-column">
+              <section class="diagram-card surface" aria-labelledby="diagram-title">
+                <div class="surface-head">
+                  <div>
+                    <h2 id="diagram-title">Схема системы</h2>
+                    <p id="model-label">Модель с одним каналом и неограниченной очередью</p>
+                  </div>
+                  <span class="notation" id="model-notation">M/M/1</span>
+                </div>
+                <div class="diagram-stage" id="diagram">
+                  <button
+                    type="button"
+                    class="diagram-node source-node"
+                    data-node="source"
+                    title="Настроить поток заявок"
+                  >
+                    <span class="node-icon" aria-hidden="true"
+                      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M4 12h16M15 7l5 5-5 5" /></svg></span
+                    ><span>Заявки</span><small>поток λ</small></button
+                  ><span class="connector" aria-hidden="true"></span
+                  ><button
+                    type="button"
+                    class="diagram-node queue-node"
+                    data-node="queue"
+                    title="Настроить очередь"
+                  >
+                    <span class="queue-slots" aria-hidden="true"><i></i><i></i><i></i><i></i></span
+                    ><span>Очередь</span><small>места ожидания</small></button
+                  ><span class="connector" aria-hidden="true"></span
+                  ><button
+                    type="button"
+                    class="diagram-node server-node"
+                    data-node="server"
+                    title="Настроить каналы"
+                  >
+                    <span class="node-icon server-icon" aria-hidden="true"
+                      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <rect x="4" y="4" width="16" height="16" rx="4" />
+                        <path d="M8 12h8M12 8v8" /></svg></span
+                    ><span>Каналы</span><small>обслуживание μ</small></button
+                  ><span class="connector" aria-hidden="true"></span
+                  ><button
+                    type="button"
+                    class="diagram-node output-node"
+                    data-node="output"
+                    title="Настроить результат"
+                  >
+                    <span class="node-icon" aria-hidden="true"
+                      ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="m5 12 4 4L19 6" /></svg></span
+                    ><span>Выход</span><small>обслужено / отказ</small>
+                  </button>
+                </div>
+                <div class="replay-controls">
+                  <button
+                    type="button"
+                    class="icon-btn replay-play"
+                    id="replay-btn"
+                    aria-label="Воспроизвести моделирование"
+                    title="Воспроизвести"
+                    disabled
+                  >
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="m6 3.3 10.1 6.1a.7.7 0 0 1 0 1.2L6 16.7a.7.7 0 0 1-1-.6V3.9a.7.7 0 0 1 1-.6Z"
+                      />
+                    </svg></button
+                  ><label class="sr-only" for="replay-range">Положение воспроизведения</label
+                  ><input id="replay-range" type="range" min="0" max="100" value="0" disabled /><span
+                    id="replay-status"
+                    role="status"
+                    >Сначала запустите модель</span
+                  >
+                </div>
+                <p class="diagram-caption">
+                  Нажмите на узел, чтобы изменить параметры. Ползунок показывает ход эксперимента.
+                </p>
+              </section>
+
+              <section class="results-card surface" aria-labelledby="results-title">
+                <div class="surface-head results-head">
+                  <div>
+                    <h2 id="results-title">Результаты эксперимента</h2>
+                    <p id="status" role="status" aria-live="polite">
+                      Запустите модель, чтобы увидеть расчёт.
+                    </p>
+                  </div>
+                  <div class="results-actions">
+                    <button
+                      type="button"
+                      class="icon-btn"
+                      id="export-csv"
+                      aria-label="Скачать результаты CSV"
+                      title="Скачать CSV"
+                      disabled
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" />
+                      </svg></button
+                    ><button
+                      type="button"
+                      class="icon-btn"
+                      id="export-json"
+                      aria-label="Скачать данные JSON"
+                      title="Скачать JSON"
+                      disabled
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="result-options">
+                  <div id="result-source" role="group" aria-label="Источник показателей"></div>
+                  <label
+                    class="field precision-field"
+                    title="Число знаков после запятой. Расчёты и экспорт сохраняют полную точность."
+                    ><span>Точность</span
+                    ><span class="select-wrap"
+                      ><select id="result-precision" aria-label="Знаков после запятой"></select></span
+                  ></label>
+                  <label class="field"
+                    ><span>Время</span
+                    ><span class="select-wrap"
+                      ><select id="result-unit">
+                        <option value="h">Часы</option>
+                        <option value="min">Минуты</option>
+                        <option value="s">Секунды</option>
+                      </select></span
+                    ></label
+                  >
+                </div>
+                <p class="field-note" id="source-note"></p>
+                <div class="metrics" id="metrics">
+                  <div class="empty-state">
+                    <span class="empty-graphic" aria-hidden="true"><i></i><i></i><i></i><i></i></span
+                    ><strong>Пока нет измерений</strong>
+                    <p>
+                      Запустите симуляцию, чтобы увидеть загрузку каналов, длину очереди и время
+                      ожидания.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="charts-card surface" aria-labelledby="charts-title">
+                <div class="surface-head charts-heading">
+                  <div>
+                    <h2 id="charts-title">Динамика имитации</h2>
+                    <p>Как меняется нагрузка и сколько времени система проводит в разных состояниях.</p>
+                    <p id="chart-context" class="chart-context" role="status">Запустите эксперимент</p>
+                  </div>
+                  <label class="chart-window"
+                    ><span>Период на графиках</span
+                    ><span class="select-wrap"
+                      ><select id="chart-period">
+                        <option value="all">Весь эксперимент</option>
+                        <option value="first">Первые 25%</option>
+                        <option value="last">Последние 25%</option>
+                      </select></span
+                    ></label
+                  >
+                </div>
+                <p class="chart-instructions">
+                  Наведите курсор или коснитесь графика, чтобы увидеть значения. Синяя пунктирная линия —
+                  среднее за весь эксперимент, вертикальная — текущая позиция воспроизведения.
+                </p>
+                <div class="chart-grid readable-chart-grid">
+                  <figure class="chart-figure">
+                    <figcaption>
+                      <strong>Интенсивность входящего потока</strong><span>λ(t) · заявок/ч</span>
+                    </figcaption>
+                    <p class="chart-explanation">
+                      Заданный режим поступлений, включая смену интенсивности и паузы.
+                    </p>
+                    <div class="chart-kpis">
+                      <span>Средняя λ за прогон <strong id="chart-arrival-avg">—</strong></span
+                      ><span>Максимальная λ <strong id="chart-arrival-max">—</strong></span>
+                    </div>
+                    <div class="chart-frame">
+                      <canvas
+                        id="chart-arrival-rate"
+                        role="img"
+                        aria-label="Интенсивность поступления по модельному времени"
+                      ></canvas>
+                    </div>
+                    <p class="chart-insight" id="arrival-rate-insight"></p>
+                  </figure>
+                  <figure class="chart-figure">
+                    <figcaption>
+                      <strong>Скорость обслуживания</strong><span>μ(t) · 1/ч на канал</span>
+                    </figcaption>
+                    <p class="chart-explanation">
+                      Заданный режим каждого канала. Нулевая скорость приостанавливает выполнение услуги.
+                    </p>
+                    <div class="chart-kpis">
+                      <span>Средняя μ за прогон <strong id="chart-service-avg">—</strong></span
+                      ><span>Максимальная μ <strong id="chart-service-max">—</strong></span>
+                    </div>
+                    <div class="chart-frame">
+                      <canvas
+                        id="chart-service-rate"
+                        role="img"
+                        aria-label="Интенсивность обслуживания по модельному времени"
+                      ></canvas>
+                    </div>
+                    <p class="chart-insight" id="service-rate-insight"></p>
+                  </figure>
+                  <figure class="chart-figure">
+                    <figcaption>
+                      <strong>Сколько заявок ждут сейчас</strong><span>Общая очередь · Q(t)</span>
+                    </figcaption>
+                    <p class="chart-explanation">
+                      Общее число ожидающих заявок, без заявок на обслуживании. Среднее Lq взвешено по
+                      модельному времени, не делится на число каналов.
+                    </p>
+                    <div class="chart-kpis">
+                      <span>Средняя Lq <strong id="chart-queue-avg">—</strong></span
+                      ><span>Максимум Qmax <strong id="chart-queue-max">—</strong></span>
+                    </div>
+                    <div class="chart-frame">
+                      <canvas
+                        id="chart-queue"
+                        role="img"
+                        aria-label="Число ожидающих заявок по модельному времени"
+                        aria-describedby="queue-insight"
+                      ></canvas>
+                    </div>
+                    <p class="chart-insight" id="queue-insight">
+                      Запустите эксперимент, чтобы узнать длину очереди.
+                    </p>
+                  </figure>
+                  <figure class="chart-figure">
+                    <figcaption>
+                      <strong>Насколько заняты каналы</strong><span>Занято · B(t)</span>
+                    </figcaption>
+                    <p class="chart-explanation">
+                      Верхняя граница соответствует всем каналам. При полном заполнении новая заявка ждёт
+                      или получает отказ.
+                    </p>
+                    <div class="chart-kpis">
+                      <span>Загрузка ρ <strong id="chart-busy-avg">—</strong></span
+                      ><span>Всего каналов c <strong id="chart-busy-cap">—</strong></span>
+                    </div>
+                    <div class="chart-frame">
+                      <canvas
+                        id="chart-state"
+                        role="img"
+                        aria-label="Количество занятых каналов по модельному времени"
+                        aria-describedby="busy-insight"
+                      ></canvas>
+                    </div>
+                    <p class="chart-insight" id="busy-insight">
+                      Запустите эксперимент, чтобы оценить загрузку.
+                    </p>
+                  </figure>
+                  <figure class="chart-figure chart-wide">
+                    <figcaption>
+                      <strong>Как меняется средняя очередь</strong><span>Все каналы · Lq(t)</span>
+                    </figcaption>
+                    <p class="chart-explanation">
+                      Для каждого момента t считаем среднее число ожидающих с начала прогона. Долгая
+                      очередь влияет на среднее сильнее короткого всплеска.
+                    </p>
+                    <div class="chart-frame chart-frame-short">
+                      <canvas
+                        id="chart-mean-queue"
+                        role="img"
+                        aria-label="Накопленная средняя длина общей очереди"
+                      ></canvas>
+                    </div>
+                    <p class="chart-insight" id="mean-queue-insight"></p>
+                  </figure>
+                  <figure class="chart-figure chart-wide">
+                    <figcaption>
+                      <strong>Как часто в системе бывает разное число заявок</strong
+                      ><span>Вероятности состояний · Pₖ = P(N = k)</span>
+                    </figcaption>
+                    <p class="chart-explanation">
+                      Включает ожидающих и обслуживаемых. Высота столбца показывает долю модельного
+                      времени в этом состоянии, а не количество поступивших заявок.
+                    </p>
+                    <div class="chart-kpis">
+                      <span>Частое состояние Sₖ <strong id="chart-mode-state">—</strong></span
+                      ><span>Доля времени Pₖ <strong id="chart-mode-prob">—</strong></span>
+                    </div>
+                    <div class="chart-frame chart-frame-short">
+                      <canvas
+                        id="chart-distribution"
+                        role="img"
+                        aria-label="Доля времени по числу заявок в системе"
+                        aria-describedby="distribution-insight"
+                      ></canvas>
+                    </div>
+                    <div class="chart-legend">
+                      <span><i class="swatch simulation"></i>Имитация · наблюдаемая доля времени</span
+                      ><span id="chart-theory-legend" hidden
+                        ><i class="swatch theoretical"></i>Расчёт · вероятность состояния</span
+                      >
+                    </div>
+                    <p class="chart-insight" id="distribution-insight">
+                      Все состояния относятся ко всему прогону, независимо от выбранного периода выше.
+                    </p>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="theory-card surface" aria-labelledby="theory-title">
+                <div class="surface-head">
+                  <div>
+                    <h2 id="theory-title">Аналитическая проверка</h2>
+                    <p>Сопоставьте выбранный расчёт с результатами имитации.</p>
+                  </div>
+                </div>
+                <div id="state-graph" class="state-graph"></div>
+                <div id="theory" class="theory-content">
+                  <p>
+                    Для произвольных распределений и дополнительных условий ориентируйтесь на результат
+                    имитации.
+                  </p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-panel" data-panel="compare" aria-labelledby="compare-title" hidden>
+          <div class="page-heading">
+            <div>
+              <h1 id="compare-title">Сравнение сценариев</h1>
+              <p>Сохраните варианты одной системы и сравните, как меняются показатели.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="compare-btn">Сравнить</button>
+          </div>
+          <div class="compare-layout">
+            <section class="surface compare-saved">
+              <div class="surface-head">
+                <div>
+                  <h2>Сохранённые сценарии</h2>
+                  <p>Сохранённые результаты сравниваются автоматически.</p>
+                </div>
+              </div>
+              <div id="scenario-list" class="scenario-list">
+                <p class="muted">Сценариев пока нет. Настройте модель и нажмите «Сохранить сценарий».</p>
+              </div>
+            </section>
+            <section class="surface compare-output">
+              <div class="surface-head">
+                <div>
+                  <h2>Показатели</h2>
+                  <p>Сравнивайте параметры и показатели сохранённых экспериментов.</p>
+                </div>
+              </div>
+              <div id="comparison-result" class="comparison-result">
+                <p class="muted">Здесь появится таблица сравнения после выбора сценариев.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section
+          class="view-panel"
+          data-panel="optimization"
+          aria-labelledby="optimization-title"
+          hidden
+        >
+          <div class="page-heading">
+            <div>
+              <h1 id="optimization-title">Подберите число каналов</h1>
+              <p>Сопоставьте стоимость обслуживания и потери из-за ожидания или отказов.</p>
+            </div>
+          </div>
+          <div class="optimization-layout">
+            <form class="surface optimization-form" id="optimization-form">
+              <div class="surface-head">
+                <div>
+                  <h2>Условия поиска</h2>
+                  <p>Остальные параметры возьмём из текущей модели.</p>
+                </div>
+              </div>
+              <div class="field-grid">
+                <label class="field"
+                  ><span>От каналов</span
+                  ><input
+                    name="minServers"
+                    type="number"
+                    min="1"
+                    max="20"
+                    step="1"
+                    value="1"
+                    required /></label
+                ><label class="field"
+                  ><span>До каналов</span
+                  ><input
+                    name="maxServers"
+                    type="number"
+                    min="1"
+                    max="20"
+                    step="1"
+                    value="10"
+                    required /></label
+                ><label class="field"
+                  ><span>Стоимость канала c₁ за единицу времени</span
+                  ><input
+                    name="channelCost"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="1"
+                    required /></label
+                ><label class="field"
+                  ><span>Стоимость ожидания c₂ за заявку и время</span
+                  ><input
+                    name="waitingCost"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="2"
+                    required /></label
+                ><label class="field"
+                  ><span>Стоимость отказа c₃ за заявку</span
+                  ><input name="lossCost" type="number" min="0" step="any" value="5" required
+                /></label>
+              </div>
+              <button class="btn btn-primary" type="submit">Найти вариант</button>
+            </form>
+            <section class="surface optimization-output">
+              <div class="surface-head">
+                <div>
+                  <h2>Результат подбора</h2>
+                  <p>Критерий — суммарные затраты за единицу времени.</p>
+                </div>
+              </div>
+              <div id="optimization-result" class="optimization-result" role="status" aria-live="polite">
+                <p class="muted">
+                  Задайте диапазон каналов и стоимость ресурсов, затем запустите поиск.
+                </p>
+              </div>
+              <p id="optimization-status" class="muted" role="status"></p>
+              <div class="chart-frame">
+                <canvas
+                  id="optimization-chart"
+                  role="img"
+                  aria-label="График затрат по числу каналов"
+                ></canvas>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" data-panel="course" aria-labelledby="course-title" hidden>
+          <div class="page-heading">
+            <div>
+              <h1 id="course-title">Справочник</h1>
+              <p>Формулы, обозначения и условия применимости моделей.</p>
+            </div>
+          </div>
+          <div class="course-layout">
+            <div class="surface course-index">
+              <div class="surface-head">
+                <div>
+                  <h2>Темы и модели</h2>
+                  <p>Выберите тему для краткой справки.</p>
+                </div>
+              </div>
+              <div id="course-list" class="course-list"></div>
+            </div>
+            <article class="surface course-article" id="course-detail" aria-live="polite">
+              <h2>Выберите тему</h2>
+              <p>Здесь появятся определения, параметры модели.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer">
+        <span>ТМО · моделирование СМО</span
+        ><span>Результаты имитации зависят от горизонта и зерна генератора.</span>
+      </footer>
+    </div>
+  </body>
+</html>

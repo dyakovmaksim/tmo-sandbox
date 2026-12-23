@@ -1,0 +1,25 @@
+{
+  "name": "tmo-sandbox",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Песочница и конструктор сетей массового обслуживания",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "build": "node scripts/build-offline.mjs",
+    "offline": "npm run build",
+    "test:browser": "node scripts/browser.mjs",
+    "format": "prettier --write web tests scripts",
+    "format:check": "prettier --check web tests scripts",
+    "check": "npm run format:check && npm test && npm run build && npm run test:browser"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "playwright": "1.66.1"
+  }
+}

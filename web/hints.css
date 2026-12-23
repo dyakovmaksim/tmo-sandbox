@@ -1,0 +1,30 @@
+#lab-hint:not([hidden]) {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  max-width: min(274px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 6px 24px #0003;
+  font:
+    450 13px/1.48 Onest,
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #lab-hint:not([hidden]) {
+    animation: lab-hint-in 135ms ease-out;
+  }
+  @keyframes lab-hint-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+}
